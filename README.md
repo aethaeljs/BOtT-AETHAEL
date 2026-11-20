@@ -243,7 +243,7 @@ cd $env:USERPROFILE\Desktop
 6 - Clone o repositório.
 
 ```sh
-git clone https://github.com/guiireal/BOT・AETHAELメ-bot.git
+git clone "https://github.com/aethaeljs/BOtT-AETHAEL.git"
 ```
 
 7 - Entre na pasta clonada.
