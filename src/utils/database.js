@@ -8,7 +8,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { OWNER_LID, PREFIX, SPIDER_API_TOKEN, STICKER_UNLIMITED_LIDS } from "../config.js";
+import {
+  OWNER_LID,
+  PREFIX,
+  SPIDER_API_TOKEN,
+  STICKER_UNLIMITED_LIDS,
+} from "../config.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,6 +37,7 @@ const WELCOME_GROUPS_FILE = "welcome-groups";
 
 function createIfNotExists(fullPath, formatIfNotExists = []) {
   if (!fs.existsSync(fullPath)) {
+    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
     fs.writeFileSync(fullPath, JSON.stringify(formatIfNotExists));
   }
 }
@@ -193,7 +199,7 @@ export function getAutoResponderResponse(match) {
   const matchUpperCase = match.toLocaleUpperCase();
 
   const data = responses.find(
-    (response) => response.match.toLocaleUpperCase() === matchUpperCase
+    (response) => response.match.toLocaleUpperCase() === matchUpperCase,
   );
 
   if (!data) {
@@ -298,7 +304,7 @@ export function isActiveAutoStickerGroup(groupId) {
 
 export function muteMember(groupId, memberId) {
   const filename = MUTE_FILE;
-  const mutedMembers = readJSON(filename, JSON.stringify({}));
+  const mutedMembers = readJSON(filename, {});
 
   if (!mutedMembers[groupId]) {
     mutedMembers[groupId] = [];
@@ -313,7 +319,7 @@ export function muteMember(groupId, memberId) {
 
 export function unmuteMember(groupId, memberId) {
   const filename = MUTE_FILE;
-  const mutedMembers = readJSON(filename, JSON.stringify({}));
+  const mutedMembers = readJSON(filename, {});
 
   if (!mutedMembers[groupId]) {
     return;
@@ -330,7 +336,7 @@ export function unmuteMember(groupId, memberId) {
 
 export function checkIfMemberIsMuted(groupId, memberId) {
   const filename = MUTE_FILE;
-  const mutedMembers = readJSON(filename, JSON.stringify({}));
+  const mutedMembers = readJSON(filename, {});
 
   if (!mutedMembers[groupId]) {
     return false;
@@ -445,7 +451,7 @@ export function addAutoResponderItem(match, answer) {
   const matchUpperCase = match.toLocaleUpperCase();
 
   const existingItem = responses.find(
-    (response) => response.match.toLocaleUpperCase() === matchUpperCase
+    (response) => response.match.toLocaleUpperCase() === matchUpperCase,
   );
 
   if (existingItem) {
@@ -508,7 +514,7 @@ function brasiliaDateKey() {
   }).formatToParts(new Date());
 
   const values = Object.fromEntries(
-    parts.map((part) => [part.type, part.value])
+    parts.map((part) => [part.type, part.value]),
   );
 
   return `${values.year}-${values.month}-${values.day}`;
@@ -557,7 +563,8 @@ export function isStickerUnlimited(userId) {
     return true;
   }
 
-  return readJSON(STICKER_UNLIMITED_FILE, []).includes(userId);
+  const unlimited = readJSON(STICKER_UNLIMITED_FILE, []);
+  return Array.isArray(unlimited) && unlimited.includes(userId);
 }
 
 export function addStickerUnlimited(userId) {
@@ -576,7 +583,7 @@ export function removeStickerUnlimited(userId) {
   writeJSON(
     STICKER_UNLIMITED_FILE,
     allowed.filter((id) => id !== userId),
-    []
+    [],
   );
 }
 
@@ -718,4 +725,226 @@ export function listGroupBans(groupId) {
   return Array.isArray(bans[groupId])
     ? [...bans[groupId]]
     : [];
+}
+
+// =====================================================
+// CONTROLE DE ACESSO AO BOT E DE CRIAÇÃO DE FIGURINHAS
+// =====================================================
+
+const BLOCKED_BOT_USERS_FILE = "blocked-users";
+const BLOCKED_STICKER_USERS_FILE = "blocked-stickers";
+
+/**
+ * Normaliza números e identificadores do WhatsApp.
+ *
+ * Aceita:
+ * +5581997982462
+ * 5581997982462
+ * 5581997982462@s.whatsapp.net
+ * 5581997982462@c.us
+ * 123456789012345@lid
+ */
+function normalizeBlockedIdentifier(identifier) {
+  if (typeof identifier !== "string") {
+    return null;
+  }
+
+  const value = identifier.trim();
+
+  if (!value) {
+    return null;
+  }
+
+  // Mantém LIDs no formato original.
+  if (/@lid$/i.test(value)) {
+    return value;
+  }
+
+  // Remove os sufixos de JID numérico.
+  const withoutSuffix = value.replace(
+    /@(s\.whatsapp\.net|c\.us)$/i,
+    "",
+  );
+
+  // Aceita números com +, espaços, parênteses, pontos e hífens.
+  if (!/^\+?[\d\s().-]+$/.test(withoutSuffix)) {
+    return null;
+  }
+
+  const number = withoutSuffix.replace(/\D/g, "");
+
+  return number || null;
+}
+
+/**
+ * Normaliza uma lista de identificadores.
+ */
+function normalizeBlockedIdentifiers(identifiers) {
+  return [
+    ...new Set(
+      identifiers
+        .flat(Infinity)
+        .map(normalizeBlockedIdentifier)
+        .filter(Boolean),
+    ),
+  ];
+}
+
+/**
+ * Lê uma lista negra e garante que o resultado seja um array.
+ */
+function readBlockedUsers(filename) {
+  const data = readJSON(filename, []);
+
+  if (!Array.isArray(data)) {
+    return [];
+  }
+
+  return normalizeBlockedIdentifiers(data);
+}
+
+/**
+ * Adiciona um identificador à lista negra.
+ */
+function addBlockedIdentifier(filename, identifier) {
+  const normalized = normalizeBlockedIdentifier(identifier);
+
+  if (!normalized) {
+    return false;
+  }
+
+  const blockedUsers = readBlockedUsers(filename);
+
+  if (blockedUsers.includes(normalized)) {
+    return false;
+  }
+
+  blockedUsers.push(normalized);
+
+  writeJSON(filename, blockedUsers, []);
+
+  return true;
+}
+
+/**
+ * Remove um identificador da lista negra.
+ */
+function removeBlockedIdentifier(filename, identifier) {
+  const normalized = normalizeBlockedIdentifier(identifier);
+
+  if (!normalized) {
+    return false;
+  }
+
+  const blockedUsers = readBlockedUsers(filename);
+
+  if (!blockedUsers.includes(normalized)) {
+    return false;
+  }
+
+  const updated = blockedUsers.filter(
+    (id) => id !== normalized,
+  );
+
+  writeJSON(filename, updated, []);
+
+  return true;
+}
+
+/**
+ * Verifica se algum dos identificadores informados
+ * está presente na lista negra.
+ */
+function isIdentifierBlocked(filename, ...identifiers) {
+  const normalized = normalizeBlockedIdentifiers(identifiers);
+
+  if (!normalized.length) {
+    return false;
+  }
+
+  const blockedUsers = readBlockedUsers(filename);
+
+  return normalized.some((identifier) =>
+    blockedUsers.includes(identifier),
+  );
+}
+
+/**
+ * Bloqueia um usuário de utilizar o bot em todos os grupos.
+ */
+export function blockBotUser(identifier) {
+  return addBlockedIdentifier(
+    BLOCKED_BOT_USERS_FILE,
+    identifier,
+  );
+}
+
+/**
+ * Desbloqueia um usuário do bloqueio global do bot.
+ */
+export function unblockBotUser(identifier) {
+  return removeBlockedIdentifier(
+    BLOCKED_BOT_USERS_FILE,
+    identifier,
+  );
+}
+
+/**
+ * Verifica se um usuário está bloqueado globalmente.
+ *
+ * Pode receber LID, número ou JID numérico.
+ */
+export function isBotUserBlocked(...identifiers) {
+  return isIdentifierBlocked(
+    BLOCKED_BOT_USERS_FILE,
+    ...identifiers,
+  );
+}
+
+/**
+ * Retorna todos os usuários bloqueados globalmente.
+ */
+export function listBlockedBotUsers() {
+  return readBlockedUsers(BLOCKED_BOT_USERS_FILE);
+}
+
+/**
+ * Bloqueia um usuário de criar figurinhas.
+ *
+ * Os demais comandos do bot continuam liberados.
+ */
+export function blockStickerUser(identifier) {
+  return addBlockedIdentifier(
+    BLOCKED_STICKER_USERS_FILE,
+    identifier,
+  );
+}
+
+/**
+ * Desbloqueia um usuário da restrição de figurinhas.
+ */
+export function unblockStickerUser(identifier) {
+  return removeBlockedIdentifier(
+    BLOCKED_STICKER_USERS_FILE,
+    identifier,
+  );
+}
+
+/**
+ * Verifica se um usuário está bloqueado para criar figurinhas.
+ *
+ * Pode receber LID, número ou JID numérico.
+ */
+export function isStickerUserBlocked(...identifiers) {
+  return isIdentifierBlocked(
+    BLOCKED_STICKER_USERS_FILE,
+    ...identifiers,
+  );
+}
+
+/**
+ * Retorna todos os usuários bloqueados para criar figurinhas.
+ */
+export function listBlockedStickerUsers() {
+  return readBlockedUsers(BLOCKED_STICKER_USERS_FILE);
 }

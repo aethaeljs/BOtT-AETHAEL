@@ -8,7 +8,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { BOT_NAME, TEMP_DIR } from "../config.js";
 import { getRandomName, getRandomNumber, getUserName } from "../utils/index.js";
-import { getStickerQuota, isStickerUnlimited } from "../utils/database.js";
+import {
+  getStickerQuota,
+  isStickerUnlimited,
+  isStickerUserBlocked,
+} from "../utils/database.js";
 
 export async function addStickerMetadata(media, metadata) {
   const tmpFileIn = path.resolve(TEMP_DIR, getRandomName("webp"));
@@ -188,6 +192,20 @@ export async function createSticker(paramsHandler) {
     sendVideoFromFile,
     userLid,
   } = paramsHandler;
+
+  // Impede a criação manual de figurinhas por usuários bloqueados.
+  if (
+    isStickerUserBlocked(
+      userLid,
+      webMessage?.key?.participant,
+      webMessage?.key?.participantAlt,
+    )
+  ) {
+    await paramsHandler.sendReply?.(
+      "🚫 Você não tem permissão para criar figurinhas com o BOT・AETHAELメ.",
+    );
+    return false;
+  }
 
   if (!isImage && !isVideo) {
     throw new Error(
@@ -378,6 +396,20 @@ export async function processAutoSticker(paramsHandler) {
   const isDirectVideo = !!webMessage?.message?.videoMessage;
 
   if (!isDirectImage && !isDirectVideo) return false;
+
+  // Impede a criação automática antes de consultar a cota diária.
+  if (
+    isStickerUserBlocked(
+      paramsHandler.userLid,
+      webMessage?.key?.participant,
+      webMessage?.key?.participantAlt,
+    )
+  ) {
+    await paramsHandler.sendReply?.(
+      "🚫 Você não tem permissão para criar figurinhas com o BOT・AETHAELメ.",
+    );
+    return true;
+  }
 
   try {
     if (!isStickerUnlimited(paramsHandler.userLid)) {

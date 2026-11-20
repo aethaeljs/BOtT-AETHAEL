@@ -78,32 +78,37 @@ export function extractDataFromMessage(webMessage) {
     fullMessage = "#auto-command";
   }
 
-  const isReply =
-    !!extendedTextMessage && !!extendedTextMessage.contextInfo?.quotedMessage;
+  const contextInfo = extendedTextMessage?.contextInfo;
+  const isReply = !!contextInfo?.quotedMessage;
 
-  const replyLid =
-    !!extendedTextMessage && !!extendedTextMessage.contextInfo?.participant
-      ? extendedTextMessage.contextInfo.participant
-      : null;
+  // Prioriza o LID real do autor da mensagem respondida.
+  const replyLid = [
+    contextInfo?.participantAlt,
+    contextInfo?.participant,
+  ].find((id) => typeof id === "string" && id.endsWith("@lid")) || null;
 
-  const replyTextType1 =
-    extendedTextMessage?.contextInfo?.quotedMessage?.conversation;
+  // Guarda os LIDs reais das pessoas mencionadas.
+  const mentionedJid = (contextInfo?.mentionedJid || []).filter(
+    (id) => typeof id === "string" && id.endsWith("@lid"),
+  );
 
-  const replyTextType2 =
-    extendedTextMessage?.contextInfo?.quotedMessage?.extendedTextMessage?.text;
+  // Prioriza o LID alternativo do autor da mensagem atual.
+  const participantId = [
+    webMessage?.key?.participantAlt,
+    webMessage?.key?.participant,
+  ].find((id) => typeof id === "string" && id.endsWith("@lid")) || null;
 
-  const replyTextType3 =
-    extendedTextMessage?.contextInfo?.quotedMessage?.imageMessage?.caption;
-
-  const replyText = replyTextType1 || replyTextType2 || replyTextType3 || "";
-
-  const participantId = webMessage?.key?.participant || webMessage?.key?.participantAlt;
-  const userLid = participantId?.replace(/:[0-9][0-9]|:[0-9]/g, "");
+  const userLid = participantId;
 
   const [command, ...args] = fullMessage.split(" ");
   const prefix = command.charAt(0);
-
   const commandWithoutPrefix = command.replace(new RegExp(`^[${PREFIX}]+`), "");
+
+  const replyText =
+    contextInfo?.quotedMessage?.conversation ||
+    contextInfo?.quotedMessage?.extendedTextMessage?.text ||
+    contextInfo?.quotedMessage?.imageMessage?.caption ||
+    "";
 
   return {
     args: splitByCharacters(args.join(" "), ["\\", "|", "/"]),
@@ -114,6 +119,7 @@ export function extractDataFromMessage(webMessage) {
     prefix,
     remoteJid: webMessage?.key?.remoteJid,
     replyLid,
+    mentionedJid,
     replyText,
     userLid,
   };

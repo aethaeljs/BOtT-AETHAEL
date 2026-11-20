@@ -15,7 +15,9 @@ import {
   consumeStickerQuota,
   refundStickerQuota,
   isStickerUnlimited,
+  isStickerUserBlocked,
 } from "./database.js";
+
 import {
   ajustAudioByBuffer,
   baileysIs,
@@ -35,6 +37,7 @@ export function loadCommonFunctions({ socket, webMessage }) {
     prefix,
     remoteJid,
     replyLid,
+    mentionedJid,
     userLid,
     replyText,
   } = extractDataFromMessage(webMessage);
@@ -244,7 +247,24 @@ export function loadCommonFunctions({ socket, webMessage }) {
     return await sendReply(`❌ Erro! ${text}`, mentions);
   };
 
+  // Verifica se o usuário pode criar figurinhas
+  // e controla o limite diário.
   const checkStickerQuota = () => {
+    const participant = webMessage?.key?.participant;
+    const participantAlt = webMessage?.key?.participantAlt;
+
+    if (
+      isStickerUserBlocked(
+        userLid,
+        participant,
+        participantAlt,
+      )
+    ) {
+      throw new WarningError(
+        "Você não tem permissão para criar figurinhas com o BOT・AETHAELメ.",
+      );
+    }
+
     if (isStickerUnlimited(userLid)) return null;
 
     const quota = consumeStickerQuota(userLid, 10);
@@ -875,6 +895,7 @@ export function loadCommonFunctions({ socket, webMessage }) {
     prefix,
     remoteJid,
     replyLid,
+    mentionedJid,
     socket,
     userLid,
     replyText,
