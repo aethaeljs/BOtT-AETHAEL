@@ -262,11 +262,11 @@ export async function createSticker(paramsHandler) {
      * Perfis progressivamente menores evitam WebP pesado no WhatsApp móvel.
      */
     const profiles = [
-      { fps: 10, size: 350, quality: 55 },
-      { fps: 10, size: 320, quality: 45 },
-      { fps: 8, size: 320, quality: 40 },
-      { fps: 8, size: 280, quality: 35 },
-      { fps: 7, size: 256, quality: 30 },
+      { fps: 20, size: 350, quality: 55 },
+      { fps: 20, size: 320, quality: 45 },
+      { fps: 18, size: 320, quality: 40 },
+      { fps: 18, size: 280, quality: 35 },
+      { fps: 17, size: 256, quality: 30 },
     ];
 
     let stickerReady = false;
