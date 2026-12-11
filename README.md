@@ -1,6 +1,3 @@
-altere tudo para ficar com meu link: https://github.com/aethaeljs/BOtT-AETHAEL.git
-
-
 # 🤖 BOT・AETHAELメ
 
 ![BOT・AETHAELメ](./assets/images/aethael-bot.png)
@@ -8,68 +5,40 @@ altere tudo para ficar com meu link: https://github.com/aethaeljs/BOtT-AETHAEL.g
 [![Version](https://img.shields.io/badge/Vers%C3%A3o-8.11.0-blue)](https://github.com/aethaeljs/BOtT-AETHAEL)
 [![Tests](https://github.com/aethaeljs/BOtT-AETHAEL/actions/workflows/test.yml/badge.svg)](https://github.com/aethaeljs/BOtT-AETHAEL/actions/workflows/test.yml)
 
-> Base para bots de WhatsApp multifuncional com diversos comandos prontos.
+> Bot multifuncional para WhatsApp, personalizado e mantido por AETHAEL.
+
+**Repositório:** https://github.com/aethaeljs/BOtT-AETHAEL.git
 
 [![Node.js](https://img.shields.io/badge/Node.js-24-green?logo=node.js)](https://nodejs.org/en)
 [![Baileys](https://img.shields.io/badge/Baileys-7.0.0.rc14-purple?logo=whatsapp)](https://github.com/WhiskeySockets/Baileys)
 [![FFMPEG](https://img.shields.io/badge/FFMPEG-Latest-orange?logo=ffmpeg)](https://ffmpeg.org/)
 [![Spider X API](https://img.shields.io/badge/Spider_X-API-green?logo=api)](https://api.spiderx.com.br)
 
-## 🧪 Testando a versão 9.0.0-beta (migração para Zapo)
-
-Estamos migrando a base do Baileys para o [Zapo](https://zapo.to/). Se quiser testar a versão beta antes do lançamento oficial, clone a branch `9-beta`:
-
-```sh
-git clone -b 9-beta https://github.com/aethaeljs/BOtT-AETHAEL.git
-```
-
-Use por sua conta e risco, pode conter instabilidades.
-
-## Desenvolvida do zero, no vídeo
-
-[CRIANDO UM BOT DE WHATSAPP DO ZERO (GUIA DEFINITIVO) - BASE COMPLETA + 6 COMANDOS - JAVASCRIPT](https://youtu.be/6zr2NYIYIyc)
-
-![Logger](./assets/images/logger.png)
-
 ## 📋 Sumário
 
-1. [Idiomas Disponíveis](#-acesse-o-BOT・AETHAELメ-bot-em-outros-idiomas)
-2. [Atenção](#-atenção)
-3. [Sobre o Projeto](#sobre-este-projeto)
-4. [Instalação](#instalação-no-termux)
-    - [No Termux](#instalação-no-termux)
-    - [Nas principais hosts do Brasil](#instalação-nas-principais-hosts-do-brasil)
-    - [No Windows](#instalação-no-windows)
-    - [Em VPS (Debian/Ubuntu)](#instalação-em-vps-debianubuntu)
-5. [Diagrama de conexão](#diagrama-de-conexão)
-6. [Alguns comandos necessitam de API](#alguns-comandos-necessitam-de-api)
-7. [Funcionalidades](#funcionalidades-gerais)
-    - [Funcionalidades gerais](#funcionalidades-gerais)
-8. [Auto responder](#auto-responder)
-9. [Menu do bot](#onde-fica-o-menu-do-bot)
-10. [Mensagens de boas vindas](#onde-modifico-a-mensagem-de-boas-vindas-e-quando-alguém-sai-do-grupo)
-11. [Diagrama de como os comandos funcionam](#diagrama-de-como-os-comandos-funcionam)
-12. [Diagrama de como funcionam os middlewares](#diagrama-de-como-funcionam-os-middlewares-interceptadores-de-recepção-e-saída)
-13. [Custom Middleware - Personalize o bot sem modificar arquivos principais](#custom-middleware---personalize-o-bot-sem-modificar-arquivos-principais)
-14. [Estrutura de pastas](#estrutura-de-pastas)
-15. [Atualizar o bot](#atualizar-o-bot)
-16. [Testes](#testes)
-17. [Erros comuns](#erros-comuns)
-18. [Inscreva-se no canal](#inscreva-se-no-canal)
-19. [Contribuindo com o projeto](#contribuindo-com-o-projeto)
-20. [Licença e Disclaimer](#licença)
-
-## 🌐 Acesse o BOT・AETHAELメ em outros idiomas
-
-- 🇪🇸 [**Versión en Español**](https://github.com/aethaeljs/BOtT-AETHAEL-espanol)
+- [Sobre o projeto](#sobre-este-projeto)
+- [Instalação no Termux](#instalação-no-termux)
+- [Instalação no Windows](#instalação-no-windows)
+- [Instalação em VPS](#instalação-em-vps-debianubuntu)
+- [Diagrama de conexão](#diagrama-de-conexão)
+- [Configuração de APIs](#alguns-comandos-necessitam-de-api)
+- [Funcionalidades gerais](#funcionalidades-gerais)
+- [Auto responder](#auto-responder)
+- [Menu do bot](#onde-fica-o-menu-do-bot)
+- [Mensagens de entrada e saída](#onde-modifico-a-mensagem-de-boas-vindas-e-quando-alguém-sai-do-grupo)
+- [Diagrama de comandos](#diagrama-de-como-os-comandos-funcionam)
+- [Diagrama de middlewares](#diagrama-de-como-funcionam-os-middlewares-interceptadores-de-recepção-e-saída)
+- [Custom Middleware](#custom-middleware---personalize-o-bot-sem-modificar-arquivos-principais)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Atualizar o bot](#atualizar-o-bot)
+- [Testes](#testes)
+- [Erros comuns](#erros-comuns)
+- [Personalização](#personalização-botaethaelメ)
+- [Licença](#licença)
 
 ## ⚠ Atenção
 
-Nós não prestamos suporte gratuíto caso você tenha adquirido esta base com terceiros e tenha pago por isso.
-Este bot sempre foi e sempre será **gratuíto**.
-Caso você tenha pago para utilizar este bot, do jeito que ele está hoje, saiba que você **foi enganado**.
-Nós não temos vínculo nenhum com terceiros e não nos responsabilizamos por isso, também não prestamos suporte nessas condições.
-Os únicos recursos pagos deste bot são pertencentes à [https://api.spiderx.com.br](https://api.spiderx.com.br), nossa API oficial.
+O código do BOT・AETHAELメ está disponível no repositório do projeto. Alguns comandos dependem de serviços externos que podem exigir tokens ou planos próprios.
 
 ## Sobre este projeto
 
@@ -77,13 +46,13 @@ Este projeto não possui qualquer vínculo oficial com o WhatsApp. Ele foi desen
 
 Não nos responsabilizamos por qualquer uso indevido deste bot. É de responsabilidade exclusiva do usuário garantir que sua utilização esteja em conformidade com os termos de uso do WhatsApp e a legislação vigente.
 
-## Instalação no Termux (novo vídeo tutorial: [https://youtu.be/-yjn1Xe3ltg](https://youtu.be/-yjn1Xe3ltg))
+## Instalação no Termux
 
 1 - Abra o Termux e execute os comandos abaixo.
-_Não tem o Termux? [Clique aqui e baixe a última versão](https://www.mediafire.com/file/wxpygdb9bcb5npb/Termux_0.118.3_Dev_Gui.apk) ou [clique aqui e baixe versão da Play Store](https://play.google.com/store/apps/details?id=com.termux) caso a versão do MediaFire anterior não funcione._
+_Instale o Termux antes de executar os comandos._
 
 ```sh
-pkg upgrade -y && pkg update -y && pkg install git -y && pkg install nodejs-lts -y && pkg install ffmpeg -y
+pkg update -y && pkg upgrade -y && pkg install git -y && pkg install nodejs-lts -y && pkg install ffmpeg -y
 ```
 
 2 - Habilite o acesso da pasta storage, no termux.
@@ -118,10 +87,10 @@ git clone https://github.com/aethaeljs/BOtT-AETHAEL.git
 cd BOtT-AETHAEL
 ```
 
-6 - Habilite permissões de leitura e escrita (faça apenas 1x esse passo).
+6 - Se estiver no armazenamento interno do Termux, habilite a execução dos scripts de manutenção (opcional).
 
 ```sh
-chmod -R 755 ./*
+chmod u+x update.sh reset-qr-auth.sh
 ```
 
 7 - Instale as dependências do projeto.
@@ -146,7 +115,7 @@ npm start
 
 9 - Insira o número de telefone e pressione `enter`.
 
-10 - Informe o código que aparece no termux, no seu WhatsApp, [assista aqui, caso não encontre essa opção](https://youtu.be/6zr2NYIYIyc?t=5395).
+10 - No WhatsApp, abra **Dispositivos conectados → Conectar dispositivo → Conectar com número de telefone** e informe o código exibido no Termux.
 
 11 - Aguarde 10 segundos, depois digite `CTRL + C` para parar o bot.
 
@@ -154,7 +123,7 @@ Depois, Configure o arquivo `config.js` que está dentro da pasta `src`.
 
 ```js
 // Prefixo padrão dos comandos.
-export const PREFIX = "/";
+export const PREFIX = "+";
 
 // Emoji do bot (mude se preferir).
 export const BOT_EMOJI = "🤖";
@@ -164,12 +133,12 @@ export const BOT_NAME = "BOT・AETHAELメ";
 
 // LID do bot (no caso, o que você rodará o bot).
 // Para obter o LID do bot, use o comando <prefixo>lid respondendo em cima de uma mensagem do número do bot
-// Troque o <prefixo> pelo prefixo do bot (ex: /lid).
+// Troque o <prefixo> pelo prefixo do bot (ex: +lid).
 export const BOT_LID = "12345678901234567890@lid";
 
 // LID do dono do bot (no caso, o seu!).
 // Para obter o LID do dono do bot, use o comando <prefixo>meu-lid
-// Troque o <prefixo> pelo prefixo do bot (ex: /meu-lid).
+// Troque o <prefixo> pelo prefixo do bot (ex: +meu-lid).
 export const OWNER_LID = "12345678901234567890@lid";
 ```
 
@@ -178,27 +147,6 @@ export const OWNER_LID = "12345678901234567890@lid";
 ```sh
 npm start
 ```
-
-## Instalação nas principais hosts do Brasil
-
-As principais hosts já oferecem o BOT・AETHAELメ como **bot padrão**, não sendo necessário nenhuma instalação manual!
-
-**Hosts suportadas**:
-
-| Bronxys | NexFuture | Speed Cloud |
-|---------|-----------|-------------|
-| [Grupo oficial](https://chat.whatsapp.com/HWeFfnUNR2mBGEw3F9GF5G) | [Grupo oficial](https://chat.whatsapp.com/Fl5FzZQC00J5CZp07AZVwQ?mode=r_c) | [Grupo oficial](https://chat.whatsapp.com/HsZDn6DJrx34z5lbNbNB2M) |
-| [![Bronxys](./assets/images/bronxys.png)](https://bronxyshost.com/) | [![NexFuture](./assets/images/nexfuture.png)](https://nexfuture.com.br/) | [![Speed Cloud](./assets/images/speed-cloud.png)](https://speedhosting.cloud/) |
-
-| TED Host | Cebolinha Host | Lumina Cloud |
-|----------|----------------|--------------|
-| [Grupo oficial](https://chat.whatsapp.com/I4EpMkbeaxCI4z4gQ3Pdif) | [Grupo oficial](https://chat.whatsapp.com/CCf2Pw9guan12orwGg0TqC?mode=gi_t) | [Grupo oficial](https://chat.whatsapp.com/DRfvf9SfekaAAFCIR8lGbj) |
-| [![TED Host](./assets/images/ted-host.png)](https://loja.tedhost.com.br/) | [![Cebolinha Host](./assets/images/cebolinha-host.jpeg)]( https://dash.cebolinhahost.com) | [![Lumina Cloud](./assets/images/lumina-logo.png)](https://loja.luminacloud.space/) |
-
-| Raikken Host | LordeHost | Jexa for Developers |
-|--------------|-----------|---------------------|
-| [Grupo oficial](https://chat.whatsapp.com/BzSDYUHbjHGF6gQmJfh2C7?mode=gi_t) | [Grupo oficial](https://chat.whatsapp.com/ENkfT9rjBnG2sCJRp48hhb) | [Grupo oficial](https://chat.whatsapp.com/EDWFGZVri3gEaW2HJxK4YV) |
-| [![Raikken](./assets/images/raikken-host.png)](https://painel.raikken.com.br) | [![LordeHost](./assets/images/lordehost.jpeg)](https://lordehost.com.br) | [![Jexa for Developers](./assets/images/jexa-for-developers.png)](https://devs.jexa.lat/) |
 
 ## Instalação no Windows
 
@@ -291,7 +239,7 @@ npm start
 1 - Abra um novo terminal e execute os seguintes comandos.
 
 ```sh
-sudo apt update && sudo apt upgrade && sudo apt-get update && sudo apt-get upgrade && sudo apt install ffmpeg
+sudo apt update && sudo apt upgrade -y && sudo apt install -y ffmpeg
 ```
 
 2 - Instale o `curl` se não tiver.
@@ -373,11 +321,7 @@ Não adicione o 9º dígito em números que não sejam de SP ou RJ.
 
 ![tutorial-vps-1](./assets/images/tutorial-vps-1.png)
 
-15 - Conecte o bot no PM2
-
-```sh
-pm2 start npm --name "BOtT-AETHAEL" -- start
-```
+15 - Mantenha o bot em execução no terminal para realizar o pareamento.
 
 16 - O bot exibirá um **código de pareamento** que deve ser colocado em `dispositivos conectados` no seu WhatsApp.
 
@@ -413,13 +357,13 @@ pm2 start npm --name "BOtT-AETHAEL" -- start
 
 ![tutorial-vps-8](./assets/images/tutorial-vps-8.png)
 
-24 - Aguarde 10 segundos, depois digite `CTRL + C` para parar o bot.
+24 - Para aplicar as configurações, execute `pm2 stop BOtT-AETHAEL`.
 
-Depois, Configure o arquivo `config.js` que está dentro da pasta `src`.
+Depois, configure o arquivo `config.js` que está dentro da pasta `src`.
 
 ```js
 // Prefixo padrão dos comandos.
-export const PREFIX = "/";
+export const PREFIX = "+";
 
 // Emoji do bot (mude se preferir).
 export const BOT_EMOJI = "🤖";
@@ -429,24 +373,65 @@ export const BOT_NAME = "BOT・AETHAELメ";
 
 // LID do bot (no caso, o que você rodará o bot).
 // Para obter o LID do bot, use o comando <prefixo>lid respondendo em cima de uma mensagem do número do bot
-// Troque o <prefixo> pelo prefixo do bot (ex: /lid).
+// Troque o <prefixo> pelo prefixo do bot (ex: +lid).
 export const BOT_LID = "12345678901234567890@lid";
 
 // LID do dono do bot (no caso, o seu!).
 // Para obter o LID do dono do bot, use o comando <prefixo>meu-lid
-// Troque o <prefixo> pelo prefixo do bot (ex: /meu-lid).
+// Troque o <prefixo> pelo prefixo do bot (ex: +meu-lid).
 export const OWNER_LID = "12345678901234567890@lid";
 ```
 
-Lembre-se de trocar os números acima pelos seus números, obviamente e tbm ver se o seu prefixo é a barra /.
+Substitua os LIDs de exemplo pelos reais e confira o prefixo `+`.
 
-25 - Por fim, teste o bot!
+25 - Reinicie o serviço com `pm2 restart BOtT-AETHAEL` e teste o bot.
 
 ![tutorial-vps-9](./assets/images/tutorial-vps-9.png)
 
 ## Diagrama de conexão
 
-[![diagram](https://mermaid.ink/img/pako:eNqdVc1u1DAQfpWpJSSQtqX7k_2JoChse-hh26qtWlTtxZtMs4bEXhxnVVpV4gDcOLQUDgipQnBAiBs3OO6b8AR9BMbJZvu3BYQPVmx_M558M9_4gPkqQOayBJ-mKH1cFDzUPO5KoMFTo2Qa91Dn6wHXRvhiwKWBRRwCT-Ds9OjLr-evz06Pf8KW8kdfryMfKpMjP7-DTf4Ek76we9eB216OO_4G231uEm8w6MoctqIMghqitveWtj2XYO-fQ1vFCtTEq68k-oaDVBMHDwoPt27B_cmAtfXlztLyugdbSzsX9nOoJiegw97tSnW-BJWanRznTn54UzSv3sKaFjEKzWGI-6BVwGVgo-sV_2rH-ReZzi4sEBEuyEEMiSEmzk9pn04J40KXLYpQ2BtBjn7EqBUEmVd7NNWf45TLrWJMuzv3bgNfwwDBH30PREhu0eYDeYzSqHP0tjdbeF5Ho7TkE4vbuOdCuVKtzTr1RvPO1PjPTk-OoKMSoyd2F2ymhXeJXxe8Hlmep9Sm18cojbi-19N3F7ZGHwFj4sKzwUd9lVBdZIUQqKTLMkw7ElTfOWx8qKHAjzETloufi7OYA3Vz9iyDvz68hPbYggpwV-iYbC4EeYnIMY82hr3RJ5VJTIt9HvCZq-RlwA0eDYk2TWmSvuAi-TNfmY2N6OHqJrRXV5bam97i6kz2f16oiEeMEIZ8opWcQhtFzEmIWeoREowHGvMLUAY3aWj05tFyx9uwIlra-IOMxgrKtPQXGZ28gBVqAgM9-r4nYvoiLWHyv_rJueZaY3iJREgsrck0QYyrA65QMlUNWeqLUpv5x8ysra-ubI5TYlvjY1u-iaFZyUhIzA4QeJhynbcQCiDhIU0XEgJTByuxUIuAuUanWGLUK2Jul-zAWnSZ6WOMXWYbR4C7PI2M7SCHZEYNeEepuLDUKg37zN3lUUKrdBBwUzwNk11NgaBuq1Qa5pZbzUrmhbkHbI_WzfpcrdGq1eabTtNpVSrVEnvG3Mb8XKPpVKpVakx1p1FvHpbYfnZvea5RL9drjfK8UynXW80Sw0CQNjr5-5Q9U4e_ARz-Fnw?type=png)](https://mermaid.live/edit#pako:eNqdVc1u1DAQfpWpJSSQtqX7k_2JoChse-hh26qtWlTtxZtMs4bEXhxnVVpV4gDcOLQUDgipQnBAiBs3OO6b8AR9BMbJZvu3BYQPVmx_M558M9_4gPkqQOayBJ-mKH1cFDzUPO5KoMFTo2Qa91Dn6wHXRvhiwKWBRRwCT-Ds9OjLr-evz06Pf8KW8kdfryMfKpMjP7-DTf4Ek76we9eB216OO_4G231uEm8w6MoctqIMghqitveWtj2XYO-fQ1vFCtTEq68k-oaDVBMHDwoPt27B_cmAtfXlztLyugdbSzsX9nOoJiegw97tSnW-BJWanRznTn54UzSv3sKaFjEKzWGI-6BVwGVgo-sV_2rH-ReZzi4sEBEuyEEMiSEmzk9pn04J40KXLYpQ2BtBjn7EqBUEmVd7NNWf45TLrWJMuzv3bgNfwwDBH30PREhu0eYDeYzSqHP0tjdbeF5Ho7TkE4vbuOdCuVKtzTr1RvPO1PjPTk-OoKMSoyd2F2ymhXeJXxe8Hlmep9Sm18cojbi-19N3F7ZGHwFj4sKzwUd9lVBdZIUQqKTLMkw7ElTfOWx8qKHAjzETloufi7OYA3Vz9iyDvz68hPbYggpwV-iYbC4EeYnIMY82hr3RJ5VJTIt9HvCZq-RlwA0eDYk2TWmSvuAi-TNfmY2N6OHqJrRXV5bam97i6kz2f16oiEeMEIZ8opWcQhtFzEmIWeoREowHGvMLUAY3aWj05tFyx9uwIlra-IOMxgrKtPQXGZ28gBVqAgM9-r4nYvoiLWHyv_rJueZaY3iJREgsrck0QYyrA65QMlUNWeqLUpv5x8ysra-ubI5TYlvjY1u-iaFZyUhIzA4QeJhynbcQCiDhIU0XEgJTByuxUIuAuUanWGLUK2Jul-zAWnSZ6WOMXWYbR4C7PI2M7SCHZEYNeEepuLDUKg37zN3lUUKrdBBwUzwNk11NgaBuq1Qa5pZbzUrmhbkHbI_WzfpcrdGq1eabTtNpVSrVEnvG3Mb8XKPpVKpVakx1p1FvHpbYfnZvea5RL9drjfK8UynXW80Sw0CQNjr5-5Q9U4e_ARz-Fnw)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as 👨‍💻 Você
+    participant Bot as 🤖 BOT・AETHAELメ
+    participant WA as 💬 WhatsApp
+
+    Note over Dev,WA: 🚀 Como o BOT・AETHAELメ conecta no WhatsApp?
+
+    %% ========== PRIMEIRA VEZ ==========
+    rect rgb(230, 240, 255)
+        Note over Dev,WA: 🆕 Primeira vez rodando o bot
+        
+        Dev->>Bot: npm start
+        Bot->>Dev: "Digite o número do bot: "
+        Dev->>Bot: 5511999999999
+        
+        Bot->>WA: Pede código de pareamento
+        WA-->>Bot: Retorna código (ex: 1234-5678)
+        Bot->>Dev: 🔑 Mostra código: 1234-5678
+        
+        Note over Dev: Abra o WhatsApp no celular<br/>Vá em "Aparelhos Conectados"<br/>Clique em "Conectar Aparelho"<br/>Digite o código mostrado
+        
+        Dev->>WA: ✅ Código confirmado no celular
+        WA->>Bot: Conexão autorizada!
+        Bot->>Bot: Salva credenciais
+        
+        Note over Bot: ✅ BOT CONECTADO!<br/>Agora ele vai conectar<br/>automaticamente sempre
+    end
+
+    %% ========== PRÓXIMAS VEZES ==========
+    rect rgb(240, 255, 240)
+        Note over Dev,WA: 🔄 Nas próximas vezes
+        
+        Dev->>Bot: npm start
+        Bot->>Bot: Carrega credenciais salvas
+        Bot->>WA: Conecta automaticamente
+        WA-->>Bot: ✅ Conectado!
+        
+        Note over Bot: ✅ PRONTO!<br/>Bot já está online<br/>e aguardando mensagens
+    end
+```
 
 ## Alguns comandos necessitam de API
 
@@ -460,11 +445,11 @@ export const SPIDER_API_TOKEN = "seu_token_aqui";
 Para comandos de **canvas** e **gerar-link**, é necessário configurar a API do **Linker**:
 
 ```js
-export const LINKER_BASE_URL = "https://linker.devgui.dev/api";
+export const LINKER_BASE_URL = "URL_DA_API_LINKER";
 export const LINKER_API_KEY = "seu_token_aqui";
 ```
 
-Obtenha sua API Key em: [https://linker.devgui.dev](https://linker.devgui.dev)
+Utilize a URL e a chave fornecidas pelo serviço Linker que você utiliza. Não substitua a URL de uma API pelo endereço do GitHub.
 
 ## Funcionalidades gerais
 
@@ -545,7 +530,7 @@ Obtenha sua API Key em: [https://linker.devgui.dev](https://linker.devgui.dev)
 | Renomear figurinha | Membro | ❌ |
 | Remover fundo de imagem | Membro | ✅ |
 | Sticker | Membro | ❌ |
-| Sticker IA  | Membro | ✅ |
+| Sticker IA  | Membro | ✅ |
 | Sticker para imagem | Membro | ❌ |
 | TikTok audio download | Membro | ✅ |
 | TikTok video download | Membro | ✅ |
@@ -562,18 +547,18 @@ O BOT・AETHAELメ possui um auto-responder embutido, edite o arquivo em `./data
 
 ```json
 [
-    {
-        "match": "Oi",
-        "answer": "Olá, tudo bem?"
-    },
-    {
-        "match": "Tudo bem",
-        "answer": "Estou bem, obrigado por perguntar"
-    },
-    {
-        "match": "Qual seu nome",
-        "answer": "Meu nome é BOT・AETHAELメ"
-    }
+    {
+        "match": "Oi",
+        "answer": "Olá, tudo bem?"
+    },
+    {
+        "match": "Tudo bem",
+        "answer": "Estou bem, obrigado por perguntar"
+    },
+    {
+        "match": "Qual seu nome",
+        "answer": "Meu nome é BOT・AETHAELメ"
+    }
 ]
 ```
 
@@ -587,11 +572,111 @@ As mensagens ficam dentro da pasta `src` no arquivo chamado `messages.js`
 
 ## Diagrama de como os comandos funcionam
 
-[![diagram](https://mermaid.ink/img/pako:eNqNVltrG0cU_isnCwGJqJJ2tZKtpTE4GwUMteVYlinFL6Pd0Xpb7Y48F9eJMeRCX_pSSqEPJRDSBAp9K6HQ9_0n_gPtT-iZ2YscW7KiBzGz831nznduuxdWwEJqeZagp4qmAX0ck4iT5DgF_BElWaqSCeX5fk64jIN4TlIJY0E5EAH_vf35A25U9o7H7DbsEZM56sOvcEi-o-Ik1s9uA_0kzIG_vIJtfqriMwYhA58lJA3RcM7YY5ICO8Or9f0NJHlI-e0FPB1v7z0ewtHQz36EXVxvw3gX_KFeDkv2_fvwsPrBeDTOXh7sDGGwd7Szfe0kB3MaSODRpOZ02g1wXP3X7dbzwyW-oCoP7H__-enq9fsqIEDTs5hAUKoouZrxxdaW4bQSmqplZs2pDiC6QicUCCBSkIgW6aFpuFzZo-Eh7B8M_cFodJeuQpIRV1_pgFNI0o7gw3gaBwQozDkLFCfAbotbrJBTqjwqqQKNQ8TVHIMjZPYOiMRcfwZnzuk0Pi9ZAeOcSga1Vn0pd_-mf3BsmUBbyxy9GXQltMjE-3LCW1tYky9B8KCFlrQp0WLfp5S3VhySMInTVYcJ1e3UWhOsqzc_wCANWCo5Ux4UJO1-81uxNlRnLMj-BEkTmFOexEJk79lniN6vwDAhgpKQQEqwR4UkeRyuXvwOuXJ4CCL7iP2ZmiadMFkBcvUIMAuhj02yK0AhBhGnisxw6nBQ6wq66GMYfD3wx4d31bQp564u7M7Kms7HRqeo68E5DZTUhUIWY2dtTRsT_glJTFN-mpZl1xr8sLqi4JSdLVWo6xvzzRahFhiOAzqfPYOamSIc0WLOMB31TzA7CY6EChPrXbJAEB4JqOG_wjslE9fULUAUEhIL6LYfwFSl2R_Z31Tk_hBxb5kwlFMG4avsY6QLb2HXqPNWRsFugk-weSNSOAsFxbjjNGFX34v5kPRcGqOlYWEQnSb2hp6qBftBDlztpqnuKlJPOEuexDNay-mNnF1fU4EHg9H-cHS49jVh6u-O0tOD3wP32kw1SU1DerPCciROkL8KuXmQVr1_8qFxZFq_el-UBXOvUmc1rIjHoeVJrmgDJyLHzOPWutCQY0ue0IQeWx4uQzolaib1wLxEGr6lv2EsKZk4mKITy5uSmcCdmodElh8P1VOOF1LuM5VKy3PaTs9YsbwL6xz3bq_Z6fW7tuM6G92O7XQb1jPLs-1e0-72-z27t9F3Hdu-bFjPzb120-1vbvZdt9tpu5sbbbRGw1gyvpt_wpgvmcv_AYwQ1RY?type=png)](https://mermaid.live/edit#pako:eNqNVltrG0cU_isnCwGJqJJ2tZKtpTE4GwUMteVYlinFL6Pd0Xpb7Y48F9eJMeRCX_pSSqEPJRDSBAp9K6HQ9_0n_gPtT-iZ2YscW7KiBzGz831nznduuxdWwEJqeZagp4qmAX0ck4iT5DgF_BElWaqSCeX5fk64jIN4TlIJY0E5EAH_vf35A25U9o7H7DbsEZM56sOvcEi-o-Ik1s9uA_0kzIG_vIJtfqriMwYhA58lJA3RcM7YY5ICO8Or9f0NJHlI-e0FPB1v7z0ewtHQz36EXVxvw3gX_KFeDkv2_fvwsPrBeDTOXh7sDGGwd7Szfe0kB3MaSODRpOZ02g1wXP3X7dbzwyW-oCoP7H__-enq9fsqIEDTs5hAUKoouZrxxdaW4bQSmqplZs2pDiC6QicUCCBSkIgW6aFpuFzZo-Eh7B8M_cFodJeuQpIRV1_pgFNI0o7gw3gaBwQozDkLFCfAbotbrJBTqjwqqQKNQ8TVHIMjZPYOiMRcfwZnzuk0Pi9ZAeOcSga1Vn0pd_-mf3BsmUBbyxy9GXQltMjE-3LCW1tYky9B8KCFlrQp0WLfp5S3VhySMInTVYcJ1e3UWhOsqzc_wCANWCo5Ux4UJO1-81uxNlRnLMj-BEkTmFOexEJk79lniN6vwDAhgpKQQEqwR4UkeRyuXvwOuXJ4CCL7iP2ZmiadMFkBcvUIMAuhj02yK0AhBhGnisxw6nBQ6wq66GMYfD3wx4d31bQp564u7M7Kms7HRqeo68E5DZTUhUIWY2dtTRsT_glJTFN-mpZl1xr8sLqi4JSdLVWo6xvzzRahFhiOAzqfPYOamSIc0WLOMB31TzA7CY6EChPrXbJAEB4JqOG_wjslE9fULUAUEhIL6LYfwFSl2R_Z31Tk_hBxb5kwlFMG4avsY6QLb2HXqPNWRsFugk-weSNSOAsFxbjjNGFX34v5kPRcGqOlYWEQnSb2hp6qBftBDlztpqnuKlJPOEuexDNay-mNnF1fU4EHg9H-cHS49jVh6u-O0tOD3wP32kw1SU1DerPCciROkL8KuXmQVr1_8qFxZFq_el-UBXOvUmc1rIjHoeVJrmgDJyLHzOPWutCQY0ue0IQeWx4uQzolaib1wLxEGr6lv2EsKZk4mKITy5uSmcCdmodElh8P1VOOF1LuM5VKy3PaTs9YsbwL6xz3bq_Z6fW7tuM6G92O7XQb1jPLs-1e0-72-z27t9F3Hdu-bFjPzb120-1vbvZdt9tpu5sbbbRGw1gyvpt_wpgvmcv_AYwQ1RY)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User as 👤 Usuário
+    participant Bot as 🤖 BOT・AETHAELメ
+    participant Cmd as 📂 Arquivo do Comando
+
+    Note over User,Cmd: 🚀 QUANDO VOCÊ MANDA UM COMANDO
+
+    %% ========== USUÁRIO ENVIA ==========
+    rect rgb(230, 240, 255)
+        Note over User,Bot: 1️⃣ Usuário envia comando
+        User->>Bot: +menu
+        Note over Bot: Bot recebe a mensagem
+    end
+
+    %% ========== BOT PROCESSA ==========
+    rect rgb(240, 255, 240)
+        Note over Bot: 2️⃣ Bot verifica e procura o comando
+        
+        Bot->>Bot: Verifica se o grupo está ativo
+        Bot->>Bot: Verifica se o prefixo está correto (+)
+        Bot->>Bot: Procura o comando "menu"
+        
+        Note over Bot: Busca em:<br/>📁 src/commands/owner/<br/>📁 src/commands/admin/<br/>📁 src/commands/member/
+        
+        Bot->>Bot: ✅ Encontrou: member+menu.js
+        Bot->>Bot: Verifica se você tem permissão
+        
+        Note over Bot: Permissão baseada na pasta:<br/>• owner/ = só dono do bot<br/>• admin/ = admins do grupo<br/>• member/ = qualquer um
+    end
+
+    %% ========== COMANDO EXECUTA ==========
+    rect rgb(255, 250, 230)
+        Note over Bot,Cmd: 3️⃣ Executa o arquivo do comando
+        
+        Bot->>Cmd: Chama menu.js
+        
+        Note over Cmd: O arquivo menu.js recebe tudo pronto:<br/>• sendReply (enviar resposta)<br/>• sendImage (enviar imagem)<br/>• args (argumentos do comando)<br/>• e mais 50+ funções prontas!
+        
+        Cmd->>Cmd: Lógica do comando menu:
+        Note over Cmd: 1. Carrega imagem do menu<br/>2. Monta o texto com comandos<br/>3. Envia imagem + texto
+        
+        Cmd->>Bot: sendImageFromFile(imagem, texto)
+    end
+
+    %% ========== RESPOSTA ==========
+    rect rgb(230, 255, 230)
+        Note over Bot,User: 4️⃣ Bot responde
+        Bot->>User: 📱 Envia o menu
+        Note over User: ✅ Você recebe a resposta!
+    end
+```
 
 ## Diagrama de como funcionam os middlewares (interceptadores) de recepção e saída
 
-[![diagram](https://mermaid.ink/img/pako:eNqtld9qE0EUxl_lOFBoIW2TzV8WrU2tFKVJa9uAltycZE_TwexMnJ2NtaXghQqiIPXCC1FELIgXeq3XeZO-gD6Cs7NJtmmTBsG9CDsz5zvn7De_yRyxpvSIuSygRyGJJq1ybCn06wLMg6GWIvQbpOJxB5XmTd5BoaHs-VwABvDn08mPeHQ5aEXqOOT0HezgQwr2eTR3ObAWkOonO4Wq7EqokN9Qst5PWpWaQHZNkK2UiuJdE_3-KdyrlaurG1BeX6v1XlbgdnVnqwwbNdgu3wEzv7ZV29wYpJmZgRvD54IkWYhjFTU1qFZj1smmU-Dkop98fi5enNzT2YfnUG63wt43H0hohSAktFTYkYkyebPK-aUlY4prBsYOKRCW78reFwl4SWjCBsGrpE2DCGbbAM_Vk-G4OueEKxKD-S4XnrGbAt37DKh5Fz28eb2hFpdmm9JH4UkXFh9T2wzMN4q5cTmxrUeS9dMkARcKb1ILwScRYIt88AgaiXhUlDhrhdthI9Bch9y1HR4J09QxnL14C9aneNI6Fc9Wo6a9S-Yl7QzoOXkFdbZCvm1CwqjrcP_B7rU6m9RZstsWV9_iGkFDDRp-ZSKmdkAjbnkUjDXswrefPfv1--cbqEad7eEhiBEBCS8e2JerGI9Ow2TC-3BbzKcT_vH1kPAA-RinJ_C9Rb5JBssVVBzHyKbQbWpNY7tyjq4Ae989nII4HXB9Fd9jEv4z5manO-TxKRs9GXJr179Dbq0fUh57Hlk4FEWAT-a7L48AX7PRfbSF1HyPN7H31SB5ge8xbv1fzCdu_Dr3O6YYejI6WecsmzVtUdtigF2zL6E2mVNAujk3PDnAUqyluMdcrUJKMZ-Uj9GQHUUxdab3yac6c82rR3sYtnXk27GRmctrV0p_oDT_vq195u6hcSPFwo6HenCjDmeVqUjqlgyFZq6TLuVsFuYesQPmZorFhYKTzWSK6Wwpn8s4ZvUJc-cLhYVizsmWSvlC2kk72exxih3awpmFfM4pFLJ5s54pFfMpZljTUlXie91e78d_AUVrgqU?type=png)](https://mermaid.live/edit#pako:eNqtld9qE0EUxl_lOFBoIW2TzV8WrU2tFKVJa9uAltycZE_TwexMnJ2NtaXghQqiIPXCC1FELIgXeq3XeZO-gD6Cs7NJtmmTBsG9CDsz5zvn7De_yRyxpvSIuSygRyGJJq1ybCn06wLMg6GWIvQbpOJxB5XmTd5BoaHs-VwABvDn08mPeHQ5aEXqOOT0HezgQwr2eTR3ObAWkOonO4Wq7EqokN9Qst5PWpWaQHZNkK2UiuJdE_3-KdyrlaurG1BeX6v1XlbgdnVnqwwbNdgu3wEzv7ZV29wYpJmZgRvD54IkWYhjFTU1qFZj1smmU-Dkop98fi5enNzT2YfnUG63wt43H0hohSAktFTYkYkyebPK-aUlY4prBsYOKRCW78reFwl4SWjCBsGrpE2DCGbbAM_Vk-G4OueEKxKD-S4XnrGbAt37DKh5Fz28eb2hFpdmm9JH4UkXFh9T2wzMN4q5cTmxrUeS9dMkARcKb1ILwScRYIt88AgaiXhUlDhrhdthI9Bch9y1HR4J09QxnL14C9aneNI6Fc9Wo6a9S-Yl7QzoOXkFdbZCvm1CwqjrcP_B7rU6m9RZstsWV9_iGkFDDRp-ZSKmdkAjbnkUjDXswrefPfv1--cbqEad7eEhiBEBCS8e2JerGI9Ow2TC-3BbzKcT_vH1kPAA-RinJ_C9Rb5JBssVVBzHyKbQbWpNY7tyjq4Ae989nII4HXB9Fd9jEv4z5manO-TxKRs9GXJr179Dbq0fUh57Hlk4FEWAT-a7L48AX7PRfbSF1HyPN7H31SB5ge8xbv1fzCdu_Dr3O6YYejI6WecsmzVtUdtigF2zL6E2mVNAujk3PDnAUqyluMdcrUJKMZ-Uj9GQHUUxdab3yac6c82rR3sYtnXk27GRmctrV0p_oDT_vq195u6hcSPFwo6HenCjDmeVqUjqlgyFZq6TLuVsFuYesQPmZorFhYKTzWSK6Wwpn8s4ZvUJc-cLhYVizsmWSvlC2kk72exxih3awpmFfM4pFLJ5s54pFfMpZljTUlXie91e78d_AUVrgqU)
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Admin as 👮 Admin
+    participant Bot as 🤖 BOT・AETHAELメ
+    participant User as 👤 Novo Membro
+
+    Note over Admin,User: 🚀 QUANDO ALGUÉM ENTRA OU SAI DO GRUPO
+
+    %% ========== ALGUÉM ENTRA ==========
+    rect rgb(230, 240, 255)
+        Note over Admin,User: ✅ Alguém entra no grupo
+        
+        Admin->>Bot: Adiciona @João ao grupo
+        Bot->>Bot: Detecta que alguém entrou
+        
+        Bot->>Bot: Boas-vindas está ativada?<br/>(comando: +welcome 1)
+        
+        alt Boas-vindas ativada
+            Bot->>Bot: Pega mensagem de boas-vindas
+            Note over Bot: Substitui:<br/>@member → João<br/>@group → Nome do grupo
+            Bot->>User: 👋 "Bem-vindo João ao grupo XYZ!"
+            Note over User: ✅ Novo membro recebe mensagem
+        else Boas-vindas desativada
+            Note over Bot: ℹ️ Não faz nada
+        end
+    end
+
+    %% ========== ALGUÉM SAI ==========
+    rect rgb(240, 255, 240)
+        Note over Admin,User: ❌ Alguém sai do grupo
+        
+        Admin->>Bot: Remove @Maria do grupo
+        Bot->>Bot: Detecta que alguém saiu
+        
+        Bot->>Bot: Mensagem de saída está ativada?<br/>(comando: +exit 1)
+        
+        alt Mensagem de saída ativada
+            Bot->>Bot: Pega mensagem de despedida
+            Note over Bot: Substitui:<br/>@member → Maria<br/>@group → Nome do grupo
+            Bot->>Admin: 👋 "Maria saiu do grupo XYZ"
+            Note over Admin: ✅ Grupo recebe notificação
+        else Mensagem de saída desativada
+            Note over Bot: ℹ️ Não faz nada
+        end
+        
+        Bot->>Bot: Limpa dados de Maria<br/>(se ela estava mutada, etc)
+    end
+```
 
 ## Custom Middleware - Personalize o bot sem modificar arquivos principais
 
@@ -610,14 +695,14 @@ O arquivo `src/middlewares/customMiddleware.js` permite adicionar lógica person
 
 ```javascript
 export async function customMiddleware({ socket, webMessage, type, commonFunctions }) {
-  if (type === "message" && commonFunctions) {
-    const { userMessageText } = commonFunctions;
-    if (userMessageText?.toLowerCase() === "oi") {
-      await socket.sendMessage(webMessage.key.remoteJid, {
-        react: { text: "👋", key: webMessage.key }
-      });
-    }
-  }
+  if (type === "message" && commonFunctions) {
+    const { userMessageText } = commonFunctions;
+    if (userMessageText?.toLowerCase() === "oi") {
+      await socket.sendMessage(webMessage.key.remoteJid, {
+        react: { text: "👋", key: webMessage.key }
+      });
+    }
+  }
 }
 ```
 
@@ -625,9 +710,9 @@ export async function customMiddleware({ socket, webMessage, type, commonFunctio
 
 ```javascript
 export async function customMiddleware({ webMessage, type, action }) {
-  if (type === "participant" && action === "add") {
-    console.log("Novo membro:", webMessage.messageStubParameters[0]);
-  }
+  if (type === "participant" && action === "add") {
+    console.log("Novo membro:", webMessage.messageStubParameters[0]);
+  }
 }
 ```
 
@@ -635,12 +720,12 @@ export async function customMiddleware({ webMessage, type, action }) {
 
 ```javascript
 export async function customMiddleware({ type, action, commonFunctions }) {
-  const grupoVIP = "120363123456789012@g.us";
-  
-  if (type === "participant" && action === "add" && commonFunctions?.remoteJid === grupoVIP) {
-    const { sendReply } = commonFunctions;
-    await sendReply("🎉 Bem-vindo ao grupo VIP!");
-  }
+  const grupoVIP = "120363123456789012@g.us";
+  
+  if (type === "participant" && action === "add" && commonFunctions?.remoteJid === grupoVIP) {
+    const { sendReply } = commonFunctions;
+    await sendReply("🎉 Bem-vindo ao grupo VIP!");
+  }
 }
 ```
 
@@ -648,18 +733,18 @@ export async function customMiddleware({ type, action, commonFunctions }) {
 
 ```javascript
 export async function customMiddleware({ type, commonFunctions }) {
-  if (type === "message" && commonFunctions) {
-    const {
-      sendReply,
-      sendSuccessReply,
-      args,
-      userMessageText,
-      isImage,
-      downloadImage,
-    } = commonFunctions;
-    
-    // Sua lógica personalizada aqui
-  }
+  if (type === "message" && commonFunctions) {
+    const {
+      sendReply,
+      sendSuccessReply,
+      args,
+      userMessageText,
+      isImage,
+      downloadImage,
+    } = commonFunctions;
+    
+    // Sua lógica personalizada aqui
+  }
 }
 ```
 
@@ -678,35 +763,35 @@ export async function customMiddleware({ type, commonFunctions }) {
 
 - 📁 .github ➔ _workflows de CI/CD e arquivo para o agente do copilot_
 - 📁 assets ➔ _arquivos de mídia_
-  - 📁 auth ➔ _arquivos da conexão do bot_
-  - 📁 images ➔ _arquivos de imagem_
-    - 📁 funny ➔ _gifs de comandos de diversão_
-  - 📁 samples ➔ _arquivos de exemplo para testes_
-  - 📁 temp ➔ _arquivos temporários_
+  - 📁 auth ➔ _arquivos da conexão do bot_
+  - 📁 images ➔ _arquivos de imagem_
+    - 📁 funny ➔ _gifs de comandos de diversão_
+  - 📁 samples ➔ _arquivos de exemplo para testes_
+  - 📁 temp ➔ _arquivos temporários_
 - 📁 database ➔ _arquivos de dados_
 - 📁 diagrams ➔ _diagramas de fluxos de dados e execução do Bot_
 - 📁 node_modules ➔ _módulos do Node.js_
 - 📁 scripts ➔ _scripts de apoio, incluindo o patch de botões e listas do Baileys_
 - 📁 src ➔ _código fonte do bot (geralmente você mexerá mais aqui)_
-  - 📁 @types ➔ _pasta onde fica as definições de tipos_
-  - 📁 commands ➔ _pasta onde ficam os comandos_
-    - 📁 admin ➔ _pasta onde ficam os comandos administrativos_
-    - 📁 member ➔ _pasta onde ficam os comandos gerais (todos poderão utilizar)_
-      - 📁 exemplos ➔ _pasta de exemplos apenas para exploração e reaproveitamento em comandos próprios_
-    - 📁 owner ➔ _pasta onde ficam os comandos de dono (grupo e bot)_
-    - 📝🤖-como-criar-comandos.js ➔ _arquivo de exemplo de como criar um comando_
-  - 📁 errors ➔ _classes de erros usadas nos comandos_
-  - 📁 middlewares ➔ _interceptadores de requisições_
-  - 📁 services ➔ _serviços diversos_
-  - 📁 test ➔ _testes_
-  - 📁 utils ➔ _utilitários_
-  - 📝 config.js ➔ _arquivo de configurações do bot_
-  - 📝 connection.js ➔ _script de conexão do bot com a biblioteca Baileys_
-  - 📝 index.js ➔ _script ponto de entrada do bot_
-  - 📝 loader.js ➔ _script de carga de funções_
-  - 📝 menu.js ➔ _menu do bot_
-  - 📝 messages.js ➔ _arquivos de mensagens de boas vindas e saída_
-  - 📝 test.js ➔ _script de testes_
+  - 📁 @types ➔ _pasta onde fica as definições de tipos_
+  - 📁 commands ➔ _pasta onde ficam os comandos_
+    - 📁 admin ➔ _pasta onde ficam os comandos administrativos_
+    - 📁 member ➔ _pasta onde ficam os comandos gerais (todos poderão utilizar)_
+      - 📁 exemplos ➔ _pasta de exemplos apenas para exploração e reaproveitamento em comandos próprios_
+    - 📁 owner ➔ _pasta onde ficam os comandos de dono (grupo e bot)_
+    - 📝🤖-como-criar-comandos.js ➔ _arquivo de exemplo de como criar um comando_
+  - 📁 errors ➔ _classes de erros usadas nos comandos_
+  - 📁 middlewares ➔ _interceptadores de requisições_
+  - 📁 services ➔ _serviços diversos_
+  - 📁 test ➔ _testes_
+  - 📁 utils ➔ _utilitários_
+  - 📝 config.js ➔ _arquivo de configurações do bot_
+  - 📝 connection.js ➔ _script de conexão do bot com a biblioteca Baileys_
+  - 📝 index.js ➔ _script ponto de entrada do bot_
+  - 📝 loader.js ➔ _script de carga de funções_
+  - 📝 menu.js ➔ _menu do bot_
+  - 📝 messages.js ➔ _arquivos de mensagens de boas vindas e saída_
+  - 📝 test.js ➔ _script de testes_
 - 📝 .gitignore ➔ _arquivo para não subir certas pastas no GitHub_
 - 📝 ⚡-cases-estao-aqui.js ➔ _easter egg_
 - 📝 AGENTS.md ➔ _arquivo de instruções para IA's_
@@ -756,7 +841,7 @@ Isso pode disparar erro de `rate-overlimit` durante a sincronização.
 
 ![erro comum 3](./assets/images/erro-comum-3.png)
 
-Para corrigir, reinicie a autenticação do Baileys:
+Se o erro persistir após aguardar o limite de requisições, considere reiniciar a autenticação do Baileys (isso remove a sessão atual):
 
 ```sh
 bash reset-qr-auth.sh
@@ -781,21 +866,9 @@ Geralmente as pessoas que cometem esse erro, ficam com dois bots:
 
 Você deve apagar um dos bots e tanto configurar quanto executar **apenas um**
 
-## Inscreva-se no canal
-
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@devgui_?sub_confirmation=1)
-
 ## Contribuindo com o projeto
 
-Embora o BOT・AETHAELメ seja open-source, as contribuições externas foram encerradas.
-
-Com o avanço das IAs, o desafio de programar tem sido substituído pela criação de prompts. Valorizo a autoria e a identidade do projeto. Não faz sentido entrar em um ciclo de revisar códigos gerados por IA que descaracterizam a lógica que construímos ao longo do tempo, por mais que sejam bons códigos, o fator humano e a criatividade se perdem.
-Qualquer um pode criar código com IA, não há mais valor genuíno em contribuir com código, o que torna o processo de revisão e manutenção insustentável.
-
-O projeto segue ativo, mas agora como um esforço individual. 
-Sinta-se à vontade para estudar o código ou fazer um fork para uso pessoal.
-
-Usar IA não é ruim, longe disso, mas em projetos open-source, a identidade, a autoria e o esforço genuíno para trazer soluções são mais importantes.
+O projeto personalizado é mantido por **AETHAEL**. Consulte o [repositório](https://github.com/aethaeljs/BOtT-AETHAEL) para acompanhar o código e as alterações. Modificações e forks devem respeitar a licença do projeto.
 
 ## Licença
 
@@ -807,15 +880,14 @@ Isso significa que:
 - Você pode usar este código como quiser, seja para projetos pessoais ou comerciais.
 - Você pode modificar o código para adaptá-lo às suas necessidades.
 - Você pode compartilhar ou vender o código, mesmo modificado, mas precisa:
-  - Manter os créditos ao autor original (Guilherme França - Dev Gui).
-  - Tornar o código modificado disponível sob a mesma licença GPL-3.0.
+  - Preservar os avisos de autoria, direitos autorais e licença aplicáveis.
+  - Tornar o código modificado disponível sob a mesma licença GPL-3.0.
 
 O que você não pode fazer:
 
-- Não pode transformar este código em algo proprietário (fechado) e impedir outras pessoas de acessá-lo ou usá-lo.
+- Ao distribuir versões modificadas abrangidas pela GPL-3.0, disponibilize o código-fonte correspondente sob a mesma licença. Modificações exclusivamente privadas não precisam ser publicadas.
 
-Esta licença garante que todos tenham acesso ao código-fonte e podem colaborar livremente, promovendo o compartilhamento e o aprimoramento do projeto.
-
+Consulte o arquivo `LICENSE` para os termos completos.
 
 ## Personalização BOT・AETHAELメ
 
@@ -833,7 +905,7 @@ Esta licença garante que todos tenham acesso ao código-fonte e podem colaborar
 
 ### Instalação rápida no Windows
 
-1. Instale Node.js 22.8.0 ou superior em https://nodejs.org/.
+1. Instale Node.js 24.x em https://nodejs.org/.
 2. Extraia o ZIP e abra a pasta `BOT-AETHAEL`.
 3. Execute `INSTALAR-DEPENDENCIAS.bat`.
 4. Configure `OWNER_LID` e `BOT_LID` em `src/config.js`.
