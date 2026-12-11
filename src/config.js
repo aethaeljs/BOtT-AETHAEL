@@ -19,7 +19,7 @@ export const STICKER_UNLIMITED_LIDS = [];
 // LID do bot (no caso, o que você rodará o bot).
 // Para obter o LID do bot, use o comando <prefixo>lid respondendo em cima de uma mensagem do número do bot
 // Troque o <prefixo> pelo prefixo do bot (ex: +lid).
-export const BOT_LID = "75145519607838@lid";
+export const BOT_LID = "98355438944375@lid";
 
 // LID do dono do bot (no caso, o seu!).
 // Para obter o LID do dono do bot, use o comando <prefixo>meu-lid
