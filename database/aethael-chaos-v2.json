@@ -1,0 +1,95 @@
+{
+  "120363431539356030@g.us": {
+    "members": [
+      "108435039375587@lid"
+    ],
+    "points": {
+      "108435039375587@lid": 5
+    },
+    "wallets": {
+      "108435039375587@lid": {
+        "balance": 1108,
+        "daily": 0,
+        "work": 1796956219674,
+        "jail": 0,
+        "items": []
+      },
+      "75145519607838@lid": {
+        "balance": 1000,
+        "daily": 0,
+        "work": 0,
+        "jail": 1796956462498,
+        "items": []
+      }
+    }
+  },
+  "120363426323155540@g.us": {
+    "members": [
+      "108435039375587@lid",
+      "65760378495164@lid"
+    ],
+    "points": {
+      "65760378495164@lid": 1,
+      "108435039375587@lid": 3
+    },
+    "wallets": {
+      "65760378495164@lid": {
+        "balance": 1146,
+        "daily": 0,
+        "work": 1796957060647,
+        "jail": 0,
+        "items": [],
+        "wanted": 0
+      },
+      "108435039375587@lid": {
+        "balance": 92,
+        "daily": 0,
+        "work": 1796956869170,
+        "jail": 0,
+        "items": [
+          "CEO das Desculpas",
+          "CEO das Desculpas"
+        ],
+        "wanted": 0
+      },
+      "40664951701511@lid": {
+        "balance": 1000,
+        "daily": 0,
+        "work": 0,
+        "jail": 1796958301869,
+        "items": []
+      }
+    },
+    "blocked": [],
+    "rpg": {}
+  },
+  "120363416051535303@g.us": {
+    "members": [],
+    "points": {},
+    "wallets": {
+      "108435039375587@lid": {
+        "balance": 1000,
+        "daily": 0,
+        "work": 0,
+        "jail": 0,
+        "items": [
+          "Fábrica de desculpas"
+        ],
+        "faction": "メ・PUTHAYLON・Ӄ",
+        "company": "Fábrica de desculpas"
+      }
+    },
+    "rpg": {
+      "invite": {
+        "type": "casar",
+        "from": "108435039375587@lid",
+        "to": "75145519607838@lid",
+        "until": 1796957924866
+      },
+      "treasure": {
+        "until": 1796958032271,
+        "amount": 500
+      }
+    }
+  }
+}
