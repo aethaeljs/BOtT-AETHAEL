@@ -1,0 +1,1 @@
+import {runTools} from '../../../services/aethaelTools.js'; export default {name:'smartmelhorar',description:'Melhora texto',commands:['smartmelhorar'],usage:'+smartmelhorar texto',handle:p=>runTools('melhorar',p)};
