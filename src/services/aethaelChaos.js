@@ -332,3 +332,11 @@ export async function runChaos(mode, props) {
   }
   return send(text, [target]);
 }
+
+// Integração de recompensas para eventos Beyond.
+export function rewardBeyond(jid, id, amount) {
+  const group = state(jid);
+  if (group.blocked.has(id) || !Number.isSafeInteger(amount) || amount <= 0 || amount > 50000) return false;
+  group.members.add(id); group.record.members = [...group.members];
+  account(group,id).balance += amount; award(group,id); return true;
+}
