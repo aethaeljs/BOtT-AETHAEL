@@ -23,6 +23,7 @@
 - [Diagrama de conexão](#diagrama-de-conexão)
 - [Configuração de APIs](#alguns-comandos-necessitam-de-api)
 - [Funcionalidades gerais](#funcionalidades-gerais)
+- [Catálogo de comandos](#catálogo-de-comandos)
 - [Auto responder](#auto-responder)
 - [Menu do bot](#onde-fica-o-menu-do-bot)
 - [Mensagens de entrada e saída](#onde-modifico-a-mensagem-de-boas-vindas-e-quando-alguém-sai-do-grupo)
@@ -540,6 +541,422 @@ Utilize a URL e a chave fornecidas pelo serviço Linker que você utiliza. Não 
 | YT MP3 | Membro | ✅ |
 | YT MP4 | Membro | ✅ |
 | YT search | Membro | ✅ |
+
+## Catálogo de comandos
+
+Prefixo padrão: `+`. Os nomes abaixo foram extraídos dos arquivos de comandos dos pacotes disponíveis. Os aliases são alternativas para o mesmo comando. A disponibilidade depende dos módulos instalados e das permissões. Use `+info nome-do-comando` para consultar a ajuda dos comandos originais. Alguns aliases coincidem entre módulos; prefira os nomes específicos.
+
+### `admin`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `abrir.js` | `+abrir`, `+abri`, `+abre`, `+abrir-grupo`, `+abri-grupo`, `+abre-grupo`, `+open`, `+open-group` |
+| `add-auto-responder.js` | `+add-auto-responder`, `+add-auto`, `+add-responder` |
+| `afk.js` | `+afk`, `+ausente` |
+| `agendar-mensagem.js` | `+agendar`, `+agendar-mensagem` |
+| `anti-audio.js` | `+anti-audio`, `+anti-audios` |
+| `anti-call.js` | `+anti-call`, `+anti-ligacao` |
+| `anti-document.js` | `+anti-document`, `+anti-doc`, `+anti-documento`, `+anti-documentos` |
+| `anti-event.js` | `+anti-event`, `+anti-evento`, `+anti-eventos` |
+| `anti-image.js` | `+anti-image`, `+anti-img`, `+anti-imagem`, `+anti-imagens` |
+| `anti-link.js` | `+anti-link` |
+| `anti-lottier-sticker.js` | `+anti-lottie-sticker`, `+anti-lottie-figu`, `+anti-lottie-figurinha`, `+anti-lottie-figurinhas` |
+| `anti-payment.js` | `+anti-payment`, `+anti-pagamento` |
+| `anti-product.js` | `+anti-product`, `+anti-produto`, `+anti-produtos` |
+| `anti-status-grupo.js` | `+anti-status-grupo`, `+anti-marcacao-status-grupo`, `+anti-marcação-status-grupo` |
+| `anti-sticker.js` | `+anti-sticker`, `+anti-figu`, `+anti-figurinha`, `+anti-figurinhas` |
+| `anti-video.js` | `+anti-video`, `+anti-videos` |
+| `auto-responder.js` | `+auto-responder` |
+| `auto-sticker.js` | `+auto-sticker`, `+auto-figu`, `+auto-fig`, `+auto-stick` |
+| `ban.js` | `+ban`, `+kick` |
+| `block-wpp.js` | `+block-wpp`, `+blok-wpp`, `+bloquear-wpp` |
+| `blockbot.js` | `+blockbot` |
+| `blocksticker.js` | `+blocksticker` |
+| `canal.js` | `+canal` |
+| `canal2.js` | `+canal2` |
+| `delete-auto-responder.js` | `+delete-auto-responder`, `+delete-auto`, `+delete-responder`, `+del-auto`, `+del-responder`, `+remove-auto-responder`, `+remove-auto`, `+remove-responder` |
+| `delete.js` | `+delete`, `+d`, `+apagar`, `+apaga`, `+del`, `+deletar` |
+| `exit-msg.js` | `+exit-msg`, `+msg-saida` |
+| `exit.js` | `+exit`, `+saida` |
+| `fechar.js` | `+fechar`, `+fecha`, `+fechar-grupo`, `+fecha-grupo`, `+close`, `+close-group` |
+| `hide-tag.js` | `+hide-tag`, `+hidetag`, `+to-tag`, `+marcar`, `+marca`, `+tag-all` |
+| `limpar.js` | `+limpar-chat`, `+clean-chat`, `+clean`, `+clear-chat`, `+clear`, `+lc`, `+limpa-chat`, `+limpa`, `+limpar` |
+| `link-grupo.js` | `+link-grupo`, `+link-gp` |
+| `list-auto-responder.js` | `+list-auto-responder`, `+list-auto`, `+list-responder` |
+| `mute.js` | `+mute`, `+mutar` |
+| `only-admin.js` | `+only-admin`, `+only-adm`, `+only-administrator`, `+only-administrators`, `+only-admins`, `+so-adm`, `+so-admin`, `+so-administrador`, `+so-administradores`, `+so-admins` |
+| `promover.js` | `+promover`, `+promove`, `+promote`, `+add-adm` |
+| `rebaixar.js` | `+rebaixar`, `+rebaixa`, `+demote` |
+| `revelar.js` | `+revelar`, `+rv`, `+reveal` |
+| `saldo.js` | `+saldo`, `+balance` |
+| `set-name.js` | `+set-name`, `+set-group-name`, `+mudar-nome-grupo`, `+nome-grupo` |
+| `unban.js` | `+unban`, `+desbanir` |
+| `unblockbot.js` | `+unblockbot` |
+| `unblocksticker.js` | `+unblocksticker` |
+| `unmute.js` | `+unmute`, `+desmutar` |
+| `unwarn.js` | `+unwarn`, `+perdoaradvertência`, `+perdoaradvt`, `+removeradvertencia`, `+advtremove` |
+| `warn-reactivate.js` | `+warn-reactivate`, `+reativarwarn`, `+reativaradvertencia`, `+reativaradvt` |
+| `warn.js` | `+warn`, `+advertir`, `+adverter`, `+advt` |
+| `welcome-msg.js` | `+welcome-msg`, `+msg-boasvindas` |
+| `welcome.js` | `+welcome`, `+bemvindo`, `+boasvinda`, `+boasvindas`, `+boavinda`, `+boavindas`, `+welkom`, `+welkon` |
+
+### `member`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `attp.js` | `+attp` |
+| `brat.js` | `+brat` |
+| `bratvid.js` | `+bratvid`, `+abrat` |
+| `brincadeiras-perfil.js` | `+quem-e-corno`, `+sou-corno`, `+sou-rico`, `+pobre`, `+feio`, `+linda`, `+dinheiro` |
+| `fake-chat.js` | `+fake-chat`, `+fq`, `+fake-quote`, `+f-quote`, `+fk` |
+| `figuaudio.js` | `+fa`, `+figuaudio` |
+| `gerar-link.js` | `+to-link`, `+up`, `+upload`, `+gera-link`, `+gerar-link` |
+| `info.js` | `+info`, `+info-cmd`, `+info-comando`, `+info-command` |
+| `menu.js` | `+menu`, `+help` |
+| `meu-lid.js` | `+meu-lid`, `+my-lid`, `+lid` |
+| `perfil.js` | `+perfil`, `+profile` |
+| `ping.js` | `+ping`, `+pong` |
+| `regras.js` | `+regras`, `+regras-grupo`, `+regras-definir`, `+regras-apagar` |
+| `removebg.js` | `+removebg`, `+rmbg`, `+remove-bg` |
+| `rename.js` | `+rename`, `+renomear`, `+rn` |
+| `sticker.js` | `+f`, `+s`, `+sticker`, `+fig` |
+| `suporte.js` | `+suporte`, `+help`, `+ajuda` |
+| `to-gif.js` | `+togif`, `+gif` |
+| `to-image.js` | `+toimage`, `+toimg` |
+| `to-mp3.js` | `+to-mp3`, `+video2mp3`, `+mp3` |
+| `transcrever.js` | `+transcrever`, `+transcribe` |
+| `ttp.js` | `+ttp` |
+| `verdade-desafio.js` | `+verdade`, `+desafio`, `+vddoudesafio`, `+verdadeoudesafio`, `+v-ou-d` |
+
+### `member/beyond`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `beyond.js` | `+beyond` |
+| `beyondcancelar.js` | `+beyondcancelar` |
+| `beyondresultado.js` | `+beyondresultado` |
+| `corridaviva.js` | `+corridaviva` |
+| `enquete.js` | `+enquete` |
+| `worldboss.js` | `+worldboss` |
+
+### `member/canvas`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `blur.js` | `+blur`, `+embaça`, `+embaçar` |
+| `bolsonaro.js` | `+bolsonaro` |
+| `cadeia.js` | `+cadeia`, `+jail` |
+| `contraste.js` | `+contraste`, `+contrast`, `+melhora`, `+melhorar`, `+hd`, `+to-hd` |
+| `espelhar.js` | `+espelhar`, `+muda-direcao`, `+mudar-direcao`, `+mirror` |
+| `gray.js` | `+gray`, `+preto-e-branco`, `+pb` |
+| `inverter.js` | `+invert`, `+inverter` |
+| `pixel.js` | `+pixel`, `+pixel-art`, `+px` |
+| `rip.js` | `+rip` |
+
+### `member/chaos`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `advogado.js` | `+caosadvogado`, `+advogado` |
+| `cancelado.js` | `+caoscancelado`, `+cancelado` |
+| `caos.js` | `+caos` |
+| `casalcaos.js` | `+caoscasalcaos`, `+casalcaos` |
+| `corno.js` | `+caoscorno` |
+| `delulu.js` | `+caosdelulu`, `+delulu` |
+| `divorcio.js` | `+caosdivorcio`, `+divorcio` |
+| `ego.js` | `+caosego`, `+ego` |
+| `emocionado.js` | `+caosemocionado`, `+emocionado` |
+| `exposed.js` | `+caosexposed`, `+exposed` |
+| `ficha.js` | `+caosficha`, `+ficha` |
+| `fofoca.js` | `+caosfofoca`, `+fofoca` |
+| `gado.js` | `+caosgado`, `+gado` |
+| `humilhar.js` | `+caoshumilhar`, `+humilhar` |
+| `iludido.js` | `+caosiludido`, `+iludido` |
+| `indireta.js` | `+caosindireta`, `+indireta` |
+| `karma.js` | `+caoskarma`, `+karma` |
+| `leilaohumano.js` | `+caosleilaohumano`, `+leilaohumano` |
+| `presidio.js` | `+caospresidio`, `+presidio` |
+| `processar.js` | `+caosprocessar`, `+processar` |
+| `redflag.js` | `+caosredflag`, `+redflag` |
+| `reputacao.js` | `+caosreputacao`, `+reputacao` |
+| `sinceridade.js` | `+caossinceridade`, `+sinceridade` |
+| `suborno.js` | `+caossuborno`, `+suborno` |
+| `toxicidade.js` | `+caostoxicidade`, `+toxicidade` |
+| `treta.js` | `+caostreta`, `+treta` |
+| `tribunal.js` | `+caostribunal`, `+tribunal` |
+
+### `member/downloads`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `facebook.js` | `+facebook`, `+face`, `+fb` |
+| `instagram.js` | `+instagram`, `+ig`, `+inst`, `+insta` |
+| `pinterest.js` | `+pinterest`, `+pin` |
+| `play-audio.js` | `+play-audio`, `+play`, `+pa` |
+| `play-video.js` | `+play-video`, `+pv` |
+| `tik-tok-audio.js` | `+tik-tok-audio`, `+tik-tok-mp3`, `+tik-audio`, `+tik-mp3`, `+ttk-audio`, `+ttk-mp3` |
+| `tik-tok.js` | `+tik-tok`, `+ttk`, `+tik` |
+| `x-twitter.js` | `+xtwitter`, `+twitter`, `+x` |
+| `yt-mp3.js` | `+yt-mp3`, `+youtube-mp3`, `+yt-audio`, `+youtube-audio`, `+mp3` |
+| `yt-mp4.js` | `+yt-mp4`, `+youtube-mp4`, `+yt-video`, `+youtube-video`, `+mp4` |
+
+### `member/exemplos`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `enviar-audio-de-arquivo.js` | `+enviar-audio-de-arquivo` |
+| `enviar-audio-de-buffer.js` | `+enviar-audio-de-buffer` |
+| `enviar-audio-de-url.js` | `+enviar-audio-de-url` |
+| `enviar-botoes.js` | `+enviar-botoes`, `+enviar-botao`, `+botoes-exemplo` |
+| `enviar-carrossel.js` | `+enviar-carrossel` |
+| `enviar-codigo.js` | `+enviar-codigo`, `+codigo` |
+| `enviar-contato.js` | `+enviar-contato` |
+| `enviar-documento-de-arquivo.js` | `+enviar-documento-de-arquivo` |
+| `enviar-documento-de-buffer.js` | `+enviar-documento-de-buffer` |
+| `enviar-documento-de-url.js` | `+enviar-documento-de-url` |
+| `enviar-enquete.js` | `+enviar-enquete`, `+poll-example`, `+exemplo-poll` |
+| `enviar-gif-de-arquivo.js` | `+enviar-gif-de-arquivo` |
+| `enviar-gif-de-buffer.js` | `+enviar-gif-de-buffer` |
+| `enviar-gif-de-url.js` | `+enviar-gif-de-url` |
+| `enviar-imagem-de-arquivo.js` | `+enviar-imagem-de-arquivo` |
+| `enviar-imagem-de-buffer.js` | `+enviar-imagem-de-buffer` |
+| `enviar-imagem-de-url.js` | `+enviar-imagem-de-url` |
+| `enviar-latex.js` | `+enviar-latex`, `+latex`, `+formula` |
+| `enviar-lista.js` | `+enviar-lista`, `+lista-exemplo`, `+enviar-list` |
+| `enviar-localizacao.js` | `+enviar-localizacao` |
+| `enviar-mensagem-editada.js` | `+enviar-mensagem-editada` |
+| `enviar-reacoes.js` | `+enviar-reacoes` |
+| `enviar-reels.js` | `+enviar-reels`, `+reels`, `+rich-reels` |
+| `enviar-resposta.js` | `+enviar-resposta` |
+| `enviar-sticker-de-arquivo.js` | `+enviar-sticker-de-arquivo` |
+| `enviar-sticker-de-buffer.js` | `+enviar-sticker-de-buffer` |
+| `enviar-sticker-de-url.js` | `+enviar-sticker-de-url` |
+| `enviar-tabela.js` | `+enviar-tabela`, `+tabela` |
+| `enviar-texto-colorido.js` | `+enviar-texto-colorido`, `+texto-colorido`, `+rich-texto` |
+| `enviar-texto.js` | `+enviar-texto` |
+| `enviar-video-de-arquivo.js` | `+enviar-video-de-arquivo` |
+| `enviar-video-de-buffer.js` | `+enviar-video-de-buffer` |
+| `enviar-video-de-url.js` | `+enviar-video-de-url` |
+| `exemplo-gatilho.js` | `+exemplo-gatilho`, `+gatilho-exemplo` |
+| `exemplos-de-mensagens.js` | `+exemplos-de-mensagens`, `+exemplos`, `+help-exemplos`, `+exemplo-de-mensagem`, `+exemplo-de-mensagens`, `+enviar-exemplos`, `+enviar-exemplo` |
+| `funcoes-grupo.js` | `+funcoes-grupo` |
+| `obter-dados-grupo.js` | `+obter-dados-grupo` |
+| `obter-metadados-mensagem.js` | `+obter-metadados-mensagem`, `+metadados`, `+info-msg` |
+| `raw-message.js` | `+raw-message`, `+raw` |
+
+### `member/filmesemuitomais`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `fcategoria.js` | `+fcategoria` |
+
+### `member/funny`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `abracar.js` | `+abracar`, `+abraca`, `+abraco`, `+abracos` |
+| `abraco-forte.js` | `+abracoforte`, `+abracoforte`, `+abraçoforte` |
+| `beijar.js` | `+beijar`, `+beija`, `+beijo`, `+kiss` |
+| `casar.js` | `+casamento` |
+| `dado.js` | `+dado`, `+dice` |
+| `jantar.js` | `+jantar`, `+janta` |
+| `lutar.js` | `+lutar`, `+luta` |
+| `matar.js` | `+matar`, `+mata` |
+| `morder.js` | `+morder` |
+| `socar.js` | `+socar`, `+soca`, `+soco`, `+socao` |
+| `tapa.js` | `+tapa`, `+bater`, `+bater-em` |
+
+### `member/ia`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `deepseek.js` | `+deepseek`, `+deep-seek` |
+| `flux.js` | `+flux` |
+| `gemini.js` | `+gemini` |
+| `gpt-5-mini.js` | `+gpt-5-mini`, `+gpt-5`, `+gpt` |
+| `ia-sticker.js` | `+ia-sticker`, `+ia-fig` |
+| `tts.js` | `+tts`, `+falar`, `+text-to-speech` |
+
+### `member/music`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `music.js` | `+music` |
+| `music8d.js` | `+music8d` |
+| `musicbass.js` | `+musicbass` |
+| `musicfavoritar.js` | `+musicfavoritar` |
+| `musicfavoritos.js` | `+musicfavoritos` |
+| `musicinfo.js` | `+musicinfo` |
+| `musicnightcore.js` | `+musicnightcore` |
+| `musicplaylist.js` | `+musicplaylist` |
+| `musicrandom.js` | `+musicrandom` |
+| `musicreverse.js` | `+musicreverse` |
+| `musicsearch.js` | `+musicsearch` |
+| `musicslowed.js` | `+musicslowed` |
+| `musictrend.js` | `+musictrend` |
+| `playmusic.js` | `+playmusic` |
+| `playvideo.js` | `+musicvideo` |
+
+### `member/search`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `cep.js` | `+cep` |
+| `yt-search.js` | `+yt-search`, `+youtube-search` |
+
+### `member/smart`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `agenda.js` | `+agenda` |
+| `analisarimagem.js` | `+analisarimagem` |
+| `anotacao.js` | `+anotacao` |
+| `balanco.js` | `+balanco` |
+| `calculadora.js` | `+calculadora` |
+| `clima.js` | `+clima` |
+| `cobranca.js` | `+cobranca` |
+| `comprimir.js` | `+comprimir` |
+| `corrigir.js` | `+corrigir` |
+| `cortar.js` | `+cortar` |
+| `curriculo.js` | `+curriculo` |
+| `dividirconta.js` | `+dividirconta` |
+| `estudar.js` | `+estudar` |
+| `explicar.js` | `+explicar` |
+| `extrairpdf.js` | `+extrairpdf` |
+| `extrato.js` | `+extrato` |
+| `gasto.js` | `+gasto` |
+| `ia.js` | `+ia` |
+| `lembrete.js` | `+lembrete` |
+| `meta.js` | `+meta` |
+| `ocr.js` | `+ocr` |
+| `pdf.js` | `+pdf` |
+| `pix.js` | `+pix` |
+| `prompt.js` | `+prompt` |
+| `qrcode.js` | `+qrcode` |
+| `rastreio.js` | `+rastreio` |
+| `receita.js` | `+receita` |
+| `removerfundo.js` | `+removerfundo` |
+| `responder.js` | `+responder` |
+| `resumir.js` | `+resumir` |
+| `smart.js` | `+smart` |
+| `smartagenda.js` | `+smartagenda` |
+| `smartagendar.js` | `+smartagendar` |
+| `smartapagar.js` | `+smartapagar` |
+| `smartbackup.js` | `+smartbackup` |
+| `smartbalanco.js` | `+smartbalanco` |
+| `smartcancelar.js` | `+smartcancelar` |
+| `smartconcluir.js` | `+smartconcluir` |
+| `smartdividir.js` | `+smartdividir` |
+| `smartgasto.js` | `+smartgasto` |
+| `smartmelhorar.js` | `+smartmelhorar` |
+| `smartmp4.js` | `+smartmp4` |
+| `smartnota.js` | `+smartnota` |
+| `smartnotas.js` | `+smartnotas` |
+| `smartreceita.js` | `+smartreceita` |
+| `smartstatus.js` | `+smartstatus` |
+| `smarttarefa.js` | `+smarttarefa` |
+| `smarttarefas.js` | `+smarttarefas` |
+| `stickerpack.js` | `+stickerpack` |
+| `tarefas.js` | `+tarefas` |
+| `traduzir.js` | `+traduzir` |
+| `upscale.js` | `+upscale` |
+
+### `owner`
+
+| Arquivo | Comandos e aliases |
+| --- | --- |
+| `exec.js` | `+exec` |
+| `get-group-id.js` | `+get-group-id`, `+id-get`, `+id-group` |
+| `off.js` | `+off`, `+bangp` |
+| `on.js` | `+on` |
+| `set-menu-image.js` | `+set-menu-image`, `+set-image`, `+set-imagem-menu`, `+set-img-menu`, `+set-menu-imagem`, `+set-menu-img` |
+| `set-prefix.js` | `+set-prefix`, `+altera-prefix`, `+altera-prefixo`, `+alterar-prefix`, `+alterar-prefixo`, `+muda-prefix`, `+muda-prefixo`, `+mudar-prefix`, `+mudar-prefixo`, `+set-prefixo` |
+| `set-spider-api-token.js` | `+set-spider-api-token`, `+altera-spider-api-token`, `+alterar-spider-api-token`, `+muda-spider-api-token`, `+mudar-spider-api-token`, `+spider-api-token` |
+| `sticker-liberar.js` | `+sticker-liberar`, `+sticker-revogar` |
+| `testing.js` | `+testing`, `+teste` |
+
+### GAMES — jogos adicionais
+
+`+games` abre o menu. Modos: `+game-boss`, `+game-bomba`, `+game-cofre`, `+game-reflexo`, `+game-memoria`, `+game-portal`, `+game-infiltrado`, `+game-duelo`. Consulte as instruções de cada partida.
+
+### CHAOS 3.0 — economia e RPG social
+
+- `+caos entrar`, `+caos sair`, `+caos bloquear`, `+caos carteira`, `+caos daily`, `+caos trabalhar`, `+caos transferir @usuario 100`, `+caos loja`, `+caos comprar coroa`, `+caos inventario`, `+caos ricos`.
+- `+caos lance 100`, `+caos defesa texto`, `+caos votar 1`, `+caos resultado`, `+caos acordo`, `+caos fianca`, `+caos fugir`.
+- `+caos perfilrpg`, `+caos banco`, `+caos depositar 100`, `+caos sacar 100`, `+caos emprestimo 100`, `+caos quitar`, `+caos investir 100`, `+caos empresa`, `+caos imoveis`, `+caos caixa`, `+caos imunidade`, `+caos missao`, `+caos faccao Nome`, `+caos procurados`, `+caos capturar @usuario`, `+caos duelo @usuario`, `+caos casar @usuario`, `+caos aceitar`, `+caos resgatar`.
+- Proprietário: `+caos black`, `+caos soltar @usuario`, `+caospresidio @usuario`, subcomandos `moedas`, `evento`, `chuva`, `anistia` (consulte o menu para argumentos). BLACK CARD é saldo virtual ilimitado do proprietário, não dinheiro real.
+
+### BEYOND 5.0 — interação
+
+`+enquete Pergunta | Sim | Não` cria enquete com 2–12 opções; `+worldboss` inicia batalha por reações; `+corridaviva` inicia corrida; `+beyondresultado` consulta resultado; `+beyondcancelar` cancela evento conforme permissões.
+
+### SMART 6.1 — exemplos
+
+| Comando | Uso |
+| --- | --- |
+| `+lembrete 10m \| pagar internet` | Lembrete |
+| `+smartagendar 10m \| mensagem` | Agendamento |
+| `+smartnota texto` | Anotação |
+| `+smarttarefa texto` | Tarefa |
+| `+smartconcluir ID` | Concluir tarefa |
+| `+smartcancelar ID` | Cancelar agendamento |
+| `+smartgasto 50 Alimentação` | Registrar despesa |
+| `+smartreceita 1500 Salário` | Registrar receita |
+| `+smartdividir 100 4` | Dividir conta |
+| `+calculadora 50*2` | Calcular |
+| `+clima Recife` | Consultar clima |
+| `+smartstatus` / `+smartbackup` | Proprietário; backup no privado |
+
+Execute `+smart` após reiniciar para ativar o agendador. `+receita` distingue entrada financeira numérica de receita culinária. `+agendar`, `+melhorar`, `+mp4`, `+mp3` e `+gif` já possuem usos originais; prefira aliases SMART específicos quando aplicável. OCR requer Tesseract; extração de PDF requer Poppler; análise de imagem por IA pode exigir `OPENAI_API_KEY`. Rastreamento fornece link, upscale é redimensionamento e stickerpack não é um pacote nativo completo. Dados pessoais são armazenados localmente em JSON; proteja backups.
+
+### MUSIC 8.1 — YouTube
+
+```text
++playmusic Tayara Andreza, Dadá Boladão - Falsidade
++playmusic 1
++musicsearch Nome do artista
++musicinfo 1
++musicfavoritar 1
++musicplaylist Minha lista | 1
+```
+
+Pesquisa até dez resultados e apresenta cinco; escolha pelo número ou envie URL do YouTube. MP3 de 192 kbps, até 10 minutos e 20 MB; download condicionado à licença Creative Commons identificada, caso contrário retorna link. Favoritos e playlists no privado. Responda a um áudio autorizado para `+musicbass`, `+musicslowed`, `+musicnightcore`, `+music8d` ou `+musicreverse`; `+musicvideo` converte vídeo enviado. `+musictrend` é busca textual, não ranking oficial. O `+play` original continua usando Spider X.
+
+### Dependências dos módulos adicionais
+
+**Windows (PowerShell):**
+
+```powershell
+winget install --id yt-dlp.yt-dlp -e
+winget install --id Gyan.FFmpeg -e
+```
+
+Instale também Tesseract e Poppler e adicione seus executáveis ao PATH para OCR/PDF.
+
+**Termux:**
+
+```sh
+pkg install python ffmpeg tesseract poppler -y
+pip install -U "yt-dlp[default]"
+```
+
+**VPS Debian/Ubuntu:**
+
+```sh
+sudo apt install -y ffmpeg tesseract-ocr tesseract-ocr-por poppler-utils pipx
+pipx install "yt-dlp[default]"
+pipx ensurepath
+```
+
+Na raiz do bot, para SMART: `npm install qrcode pdfkit` (em armazenamento compartilhado do Termux, acrescente `--no-bin-links`). Verifique `yt-dlp --version`, `ffmpeg -version`, `tesseract --version` e `pdftotext -v`. A pesquisa/download pode depender de atualizações do yt-dlp e de requisitos adicionais do YouTube.
+
+### PERFORMANCE — reconexão
+
+O loader otimizado, quando instalado, ignora eventos que não sejam `notify`, mensagens com mais de 60 segundos e duplicatas; cache de 5 minutos limitado a 20 mil registros. `DEBUG: true` em `src/loader.js` exibe contagens. Não é necessário apagar a sessão para aplicar a alteração. Mensagens legítimas atrasadas também podem ser descartadas; sincronização interna do Baileys ainda pode causar demora. Comandos de monitoramento adicionais não foram implementados; `+ping` original permanece disponível.
+
+### Estado dos módulos
+
+GAMES, CHAOS, BEYOND, SMART e MUSIC são extensões distribuídas separadamente; o catálogo descreve os pacotes disponíveis, não confirma que todos estejam instalados no repositório remoto. CINE SYSTEM e comandos adicionais de performance são propostas, não comandos disponíveis. Teste os módulos após instalar e mantenha cópias dos bancos de dados e da configuração; não publique tokens nem credenciais de sessão.
 
 ## Auto responder
 
